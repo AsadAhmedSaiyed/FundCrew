@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FundCrew (Get Me A Chai)
+
+FundCrew is a crowdfunding platform tailored for creators, allowing them to turn their passion into a sustainable career. It allows fans to support their favorite creators financially, similar to Patreon or Buy Me a Coffee, but with a focus on a premium, glassmorphic design and seamless user experience.
+
+## Features
+
+- **Creator Profiles**: Personalized pages where creators can showcase their work and receive support.
+- **Direct Payments**: Fans can buy "chai" (coffees) for creators using Stripe integration.
+- **Authentication**: Secure login via GitHub using NextAuth.js.
+- **Dashboard**: Creators can view their earnings and supporter details.
+- **Responsive Design**: A fully responsive interface designed with Tailwind CSS, ensuring a great experience on mobile and desktop.
+- **Modern UI**: Features glassmorphism, smooth animations (Framer Motion), and a dark-themed aesthetic.
+
+## Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Database**: [MongoDB](https://www.mongodb.com/) & [Mongoose](https://mongoosejs.com/)
+- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
+- **Payments**: [Stripe](https://stripe.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Before you begin, ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm, yarn, bun, or pnpm
+- A [MongoDB](https://www.mongodb.com/) database (local or Atlas)
+- A [Stripe](https://stripe.com/) account
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/get-me-a-chai.git
+   cd get-me-a-chai
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-## Learn More
+3. **Set up environment variables:**
+   Create a `.env.local` file in the root directory and add the following variables.
 
-To learn more about Next.js, take a look at the following resources:
+   ```env
+   # Database Connection
+   MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/fundcrew
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   # NextAuth Configuration
+   NEXTAUTH_URL=http://localhost:3000
+   NEXTAUTH_SECRET=your_generated_secret_key
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   # GitHub OAuth Provider
+   GITHUB_ID=your_github_client_id
+   GITHUB_SECRET=your_github_client_secret
 
-## Deploy on Vercel
+   # Stripe Configuration
+   STRIPE_SECRET_KEY=sk_test_...
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   # Application Base URL (Required for Stripe Redirects)
+   URL=http://localhost:3000
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the application:**
+   Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Scripts
+
+- `npm run dev`: Starts the development server.
+- `npm run build`: Builds the application for production.
+- `npm start`: Starts the production server.
+- `npm run lint`: Runs ESLint to check for code quality issues.
