@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SessionWrapper from "./components/SessionWrapper";
+import SmoothScroll from "./components/SmoothScroll";
 
 //https://bg.ibelick.com/
 
@@ -17,8 +18,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Get me A chai",
-  description: "This website is a crowdfunding platform for creaters",
+  title: {
+    template: '%s | FundCrew',
+    default: 'FundCrew - Fund Your Creative Vision',
+  },
+  description: "The #1 crowdfunding platform for creators. Get funded by your fans directly.",
+  icons: {
+    icon: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -28,8 +35,9 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <SessionWrapper>
+          <SmoothScroll />
           <Navbar></Navbar>
-          <div className="text-white min-h-[87vh] inset-0 -z-10  px-5 py-24 [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]">
+          <div className="min-h-screen pt-24 pb-10 px-6 max-w-7xl mx-auto">
             {children}
           </div>
           <Footer></Footer>
