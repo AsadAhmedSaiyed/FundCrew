@@ -1,7 +1,7 @@
-import User from "@/models/User";
-import { connectDB } from "@/app/lib/db";
+import User from "@/models/User.js";
+import { connectDB } from "@/app/lib/db.js";
 import { NextResponse } from "next/server";
-import Payment from "@/models/Payment";
+import Payment from "@/models/Payment.js";
 
 export const POST = async (req) => {
   try {

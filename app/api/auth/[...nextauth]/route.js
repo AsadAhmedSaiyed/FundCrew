@@ -1,6 +1,6 @@
 import NextAuth from "next-auth";
-import User from "@/models/User";
-import { connectDB } from "@/app/lib/db";
+import User from "@/models/User.js";
+import { connectDB } from "@/app/lib/db.js";
 import GitHubProvider from "next-auth/providers/github";
 
 const handler = NextAuth({

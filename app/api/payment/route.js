@@ -1,7 +1,7 @@
-import Payment from "@/models/Payment";
-import { connectDB } from "@/app/lib/db";
+import Payment from "@/models/Payment.js";
+import { connectDB } from "@/app/lib/db.js";
 import { NextResponse } from "next/server";
-import { stripe } from "@/app/lib/stripe";
+import { stripe } from "@/app/lib/stripe.js";
 
 export const POST = async (req) => {
   try {

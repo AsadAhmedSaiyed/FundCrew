@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Payment from "../components/PaymentPage";
-import User from "@/models/User";
-import { connectDB } from "../lib/db";
+import Payment from "../components/PaymentPage.js";
+import User from "@/models/User.js";
+import { connectDB } from "../lib/db.js";
 
 async function Username({ params }) {
   await connectDB();

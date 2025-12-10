@@ -1,5 +1,5 @@
-import User from "@/models/User";
-import { connectDB } from "@/lib/db";
+import User from "@/models/User.js";
+import { connectDB } from "@/lib/db.js";
 import { NextResponse } from "next/server";
 
 export async function GET(request) {

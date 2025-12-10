@@ -1,7 +1,7 @@
-import Payment from "@/models/Payment";
-import { connectDB } from "@/app/lib/db";
+import Payment from "@/models/Payment.js";
+import { connectDB } from "@/app/lib/db.js";
 import { NextResponse } from "next/server";
-import User from "@/models/User";
+import User from "@/models/User.js";
 
 export const GET = async (req) => {
   try {
